@@ -1,0 +1,924 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>CafeGames — Play While You Wait</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=JetBrains+Mono:wght@600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="/styles/main.css" />
+</head>
+
+<body>
+  <!-- GAMING CAFE BACKGROUND SCENE -->
+  <div class="casino-bg-container" aria-hidden="true">
+    <canvas id="bg-3d-canvas" class="bg-3d-canvas"></canvas>
+    <div class="cyber-scanlines"></div>
+    <div class="neon-orb neon-orb-1"></div>
+    <div class="neon-orb neon-orb-2"></div>
+    <div class="neon-orb neon-orb-3"></div>
+    <div class="cyber-grid-floor-overlay"></div>
+    <!-- Ambient Holographic Gaming Motifs -->
+    <div class="ambient-holo holo-controller-1">
+      <svg viewBox="0 0 100 60" width="180" height="108" fill="none" stroke="currentColor">
+        <path
+          d="M22 18 C30 8, 70 8, 78 18 C88 32, 94 48, 82 54 C72 58, 65 42, 58 38 C54 36, 46 36, 42 38 C35 42, 28 58, 18 54 C6 48, 12 32, 22 18 Z"
+          stroke-width="2" />
+        <line x1="30" y1="28" x2="30" y2="40" stroke-width="2.5" stroke-linecap="round" />
+        <line x1="24" y1="34" x2="36" y2="34" stroke-width="2.5" stroke-linecap="round" />
+        <circle cx="70" cy="30" r="3" stroke-width="2" />
+        <circle cx="76" cy="36" r="3" stroke-width="2" />
+        <circle cx="64" cy="36" r="3" stroke-width="2" />
+        <circle cx="70" cy="42" r="3" stroke-width="2" />
+      </svg>
+    </div>
+    <div class="ambient-holo holo-dice">
+      <svg viewBox="0 0 80 80" width="130" height="130" fill="none" stroke="currentColor">
+        <rect x="15" y="15" width="50" height="50" rx="12" stroke-width="2" />
+        <circle cx="30" cy="30" r="4" fill="currentColor" />
+        <circle cx="50" cy="30" r="4" fill="currentColor" />
+        <circle cx="40" cy="40" r="4" fill="currentColor" />
+        <circle cx="30" cy="50" r="4" fill="currentColor" />
+        <circle cx="50" cy="50" r="4" fill="currentColor" />
+      </svg>
+    </div>
+    <div class="ambient-holo holo-star">
+      <svg viewBox="0 0 90 90" width="140" height="140" fill="none" stroke="currentColor">
+        <polygon points="45,10 54,35 80,35 59,52 67,78 45,62 23,78 31,52 10,35 36,35" stroke-width="2" />
+        <circle cx="45" cy="45" r="10" stroke-width="1.5" stroke-dasharray="4 3" />
+      </svg>
+    </div>
+  </div>
+
+  <div id="app" class="app-shell">
+    <!-- HUB VIEW -->
+    <section id="hub-view" class="view active">
+      <header class="hub-header">
+        <div class="brand">
+          <div class="brand-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path d="M17 8h1a4 4 0 1 1 0 8h-1" />
+              <path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z" />
+              <line x1="6" y1="2" x2="6" y2="4" />
+              <line x1="10" y1="2" x2="10" y2="4" />
+              <line x1="14" y1="2" x2="14" y2="4" />
+            </svg>
+          </div>
+          <div>
+            <h1 class="brand-title">CafeGames</h1>
+            <p class="brand-subtitle">Play while you wait</p>
+          </div>
+        </div>
+        <button id="player-pill-btn" class="player-pill" type="button" title="Change player name">
+          <span class="player-avatar" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2">
+              <circle cx="12" cy="8" r="4" />
+              <path d="M4 20c0-4 4-6 8-6s8 2 8 6" />
+            </svg>
+          </span>
+          <span id="player-name-display">Guest</span>
+          <span class="edit-hint">Edit</span>
+        </button>
+      </header>
+
+      <nav class="mode-tabs" aria-label="Game modes">
+        <button class="mode-tab active" data-mode="single" type="button">
+          <span class="tab-icon">🎮</span> Single Player
+        </button>
+        <button class="mode-tab" data-mode="two" type="button">
+          <span class="tab-icon">⚔️</span> 2 Player
+        </button>
+        <button class="mode-tab" data-mode="multi" type="button">
+          <span class="tab-icon">👥</span> Multiplayer
+        </button>
+      </nav>
+
+      <main id="games-grid" class="games-grid">
+        <!-- Single Player Games -->
+        <div class="mode-panel active" data-panel="single">
+          <article class="game-card featured" id="launch-reaction-time" tabindex="0" role="button"
+            aria-label="Play Reaction Time">
+            <div class="game-card-banner reaction-banner">
+              <img class="game-thumb" src="/images/thumbnails/reaction-time.jpg" alt="" loading="lazy" decoding="async" />
+              <span class="game-tag">1P • Reflex</span>
+            </div>
+            <div class="game-card-body">
+              <div class="game-card-top">
+                <h2>Reaction Time</h2>
+                <span class="tier-pill" id="hub-best-pill">Best: --</span>
+              </div>
+              <p>Wait for red to turn green, tap as fast as you can, earn your Tier rank, and climb the Cafe
+                Leaderboard.</p>
+              <div class="game-card-actions">
+                <span class="play-cta">Play Now →</span>
+                <button class="btn-ghost-sm" id="hub-leaderboard-btn" type="button">Leaderboard</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="game-card featured" id="launch-wyr" tabindex="0" role="button"
+            aria-label="Play Would You Rather">
+            <div class="game-card-banner wyr-banner">
+              <img class="game-thumb" src="/images/thumbnails/would-you-rather.jpg" alt="" loading="lazy" decoding="async" />
+              <span class="game-tag">1P • Personality</span>
+            </div>
+            <div class="game-card-body">
+              <div class="game-card-top">
+                <h2>Would You Rather?</h2>
+                <span class="tier-pill" id="hub-wyr-pill">10 Choices</span>
+              </div>
+              <p>Pick between funny, impossible options across 7 categories and get a playful cafe personality result!
+              </p>
+              <div class="game-card-actions">
+                <span class="play-cta">Play Now →</span>
+                <span class="wyr-fresh-badge">60+ Questions</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="game-card featured" id="launch-memory" tabindex="0" role="button"
+            aria-label="Play Memory Master">
+            <div class="game-card-banner memory-banner">
+              <img class="game-thumb" src="/images/thumbnails/memory-master.jpg" alt="" loading="lazy" decoding="async" />
+              <span class="game-tag">1P • Memory</span>
+            </div>
+            <div class="game-card-body">
+              <div class="game-card-top">
+                <h2>Memory Master</h2>
+                <span class="tier-pill" id="hub-memory-pill">Best: 0</span>
+              </div>
+              <p>Watch the glowing colour sequence, remember the order, and tap it back with increasing speed!</p>
+              <div class="game-card-actions">
+                <span class="play-cta">Play Now →</span>
+                <span class="mem-sound-badge">Sound FX</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="game-card featured" id="launch-sound" tabindex="0" role="button"
+            aria-label="Play Guess the Sound">
+            <div class="game-card-banner sound-banner">
+              <img class="game-thumb" src="/images/thumbnails/guess-the-sound.jpg" alt="" loading="lazy" decoding="async" />
+              <span class="game-tag">1P • Audio Quiz</span>
+            </div>
+            <div class="game-card-body">
+              <div class="game-card-top">
+                <h2>Guess the Sound</h2>
+                <span class="tier-pill" id="hub-sound-pill">Best: 0</span>
+              </div>
+              <p>Listen to cafe, animal, nature, and everyday sounds and pick the right match across 10 questions.</p>
+              <div class="game-card-actions">
+                <span class="play-cta">Play Now →</span>
+                <span class="snd-audio-badge">Audio On</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="game-card featured" id="launch-tf" tabindex="0" role="button"
+            aria-label="Play Fact or Fiction">
+            <div class="game-card-banner tf-banner">
+              <img class="game-thumb" src="/images/thumbnails/fact-or-fiction.jpg" alt="" loading="lazy" decoding="async" />
+              <span class="game-tag">1P • Trivia</span>
+            </div>
+            <div class="game-card-body">
+              <div class="game-card-top">
+                <h2>Fact or Fiction?</h2>
+                <span class="tier-pill" id="hub-tf-pill">Best: 0</span>
+              </div>
+              <p>Decide whether surprising statements are True or False before the timer runs out, with fun fact cards!
+              </p>
+              <div class="game-card-actions">
+                <span class="play-cta">Play Now →</span>
+                <span class="tf-streak-badge">Streak Bonus</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="game-card featured" id="launch-dnb" tabindex="0" role="button"
+            aria-label="Play Don't Press the Button">
+            <div class="game-card-banner dnb-banner">
+              <img class="game-thumb" src="/images/thumbnails/dont-press-it.jpg" alt="" loading="lazy" decoding="async" />
+              <span class="game-tag">1P • Trick</span>
+            </div>
+            <div class="game-card-body">
+              <div class="game-card-top">
+                <h2>Don't Press It!</h2>
+                <span class="tier-pill" id="hub-dnb-pill">Best: 0</span>
+              </div>
+              <p>Follow tricky instructions carefully and resist pressing the big red button—unless you have to!</p>
+              <div class="game-card-actions">
+                <span class="play-cta">Play Now →</span>
+                <span class="dnb-trap-badge">Mind Game</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="game-card featured" id="launch-typing" tabindex="0" role="button" aria-label="Play Typing Speed">
+            <div class="game-card-banner" style="background:linear-gradient(135deg,#180d2b 0%,#0ea5e9 55%,#6366f1 100%);">
+              <span class="game-tag">1P • Speed</span>
+              <div class="banner-visual" aria-hidden="true">⌨️</div>
+            </div>
+            <div class="game-card-body">
+              <div class="game-card-top">
+                <h2>Typing Speed</h2>
+                <span class="tier-pill" id="hub-typing-pill">Best: 0 WPM</span>
+              </div>
+              <p>Type cafe sentences as fast and accurately as possible to set a new WPM record!</p>
+              <div class="game-card-actions">
+                <span class="play-cta">Play Now →</span>
+                <span class="wyr-fresh-badge">WPM Sprint</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="game-card featured" id="launch-dots" tabindex="0" role="button" aria-label="Play Connect the Dots">
+            <div class="game-card-banner" style="background:linear-gradient(135deg,#180d2b 0%,#ec4899 50%,#f59e0b 100%);">
+              <span class="game-tag">1P • Puzzle</span>
+              <div class="banner-visual" aria-hidden="true">🔴🔵</div>
+            </div>
+            <div class="game-card-body">
+              <div class="game-card-top">
+                <h2>Connect the Dots</h2>
+                <span class="tier-pill" id="hub-dots-pill">Lvl 0</span>
+              </div>
+              <p>Connect matching colored dots across the grid without crossing any paths!</p>
+              <div class="game-card-actions">
+                <span class="play-cta">Play Now →</span>
+                <span class="gtp-cats-badge">5 Levels</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="game-card featured" id="launch-maze" tabindex="0" role="button" aria-label="Play Maze Escape">
+            <div class="game-card-banner" style="background:linear-gradient(135deg,#180d2b 0%,#10b981 55%,#06b6d4 100%);">
+              <span class="game-tag">1P • Maze</span>
+              <div class="banner-visual" aria-hidden="true">🧭</div>
+            </div>
+            <div class="game-card-body">
+              <div class="game-card-top">
+                <h2>Maze Escape</h2>
+                <span class="tier-pill" id="hub-maze-pill">Best: --</span>
+              </div>
+              <p>Navigate procedurally generated mazes and find the green exit as fast as you can!</p>
+              <div class="game-card-actions">
+                <span class="play-cta">Play Now →</span>
+                <span class="tf-streak-badge">3 Sizes</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="game-card featured" id="launch-oneline" tabindex="0" role="button" aria-label="Play One Line Puzzle">
+            <div class="game-card-banner" style="background:linear-gradient(135deg,#180d2b 0%,#8b5cf6 55%,#d946ef 100%);">
+              <span class="game-tag">1P • Logic</span>
+              <div class="banner-visual" aria-hidden="true">✏️</div>
+            </div>
+            <div class="game-card-body">
+              <div class="game-card-top">
+                <h2>One Line Puzzle</h2>
+                <span class="tier-pill" id="hub-oneline-pill">Lvl 0</span>
+              </div>
+              <p>Complete each geometric shape using one continuous line without retracing any edge!</p>
+              <div class="game-card-actions">
+                <span class="play-cta">Play Now →</span>
+                <span class="gtp-cats-badge">5 Shapes</span>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- 2 Player Panel -->
+        <div class="mode-panel" data-panel="two">
+          <article class="game-card featured" id="launch-gtp" tabindex="0" role="button"
+            aria-label="Play Guess the Person">
+            <div class="game-card-banner gtp-banner">
+              <img class="game-thumb" src="/images/thumbnails/guess-the-person.jpg" alt="" loading="lazy" decoding="async" />
+              <span class="game-tag">2P • Pass &amp; Play</span>
+            </div>
+            <div class="game-card-body">
+              <div class="game-card-top">
+                <h2>Guess the Person</h2>
+                <span class="tier-pill">60s • 2P</span>
+              </div>
+              <p>Pick a secret celebrity or character while your friend asks Yes/No questions and uses hints to guess!
+              </p>
+              <div class="game-card-actions">
+                <span class="play-cta">Play Now →</span>
+                <span class="gtp-cats-badge">6 Categories</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="game-card featured" id="launch-gtn" tabindex="0" role="button"
+            aria-label="Play Guess the Number">
+            <div class="game-card-banner gtn-banner">
+              <img class="game-thumb" src="/images/thumbnails/guess-the-number.jpg" alt="" loading="lazy" decoding="async" />
+              <span class="game-tag">2P • Mind Reading</span>
+            </div>
+            <div class="game-card-body">
+              <div class="game-card-top">
+                <h2>Guess the Number</h2>
+                <span class="tier-pill">Easy/Med/Hard</span>
+              </div>
+              <p>Secretly pick a number and challenge your friend to crack it with Higher/Lower clues!</p>
+              <div class="game-card-actions">
+                <span class="play-cta">Play Now →</span>
+                <span class="gtn-bonus-badge">&lt;5 Tries Bonus</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="game-card featured" id="launch-nhie" tabindex="0" role="button"
+            aria-label="Play Never Have I Ever">
+            <div class="game-card-banner nhie-banner">
+              <img class="game-thumb" src="/images/thumbnails/never-have-i-ever.jpg" alt="" loading="lazy" decoding="async" />
+              <span class="game-tag">2P • Own Phones</span>
+            </div>
+            <div class="game-card-body">
+              <div class="game-card-top">
+                <h2>Never Have I Ever</h2>
+                <span class="tier-pill">10-20 Rounds</span>
+              </div>
+              <p>Answer privately on your own phone, reveal together, and discover funny matches and differences!</p>
+              <div class="game-card-actions">
+                <span class="play-cta">Play Now →</span>
+                <span class="gtp-cats-badge">7 Categories</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="game-card featured" id="launch-rps" tabindex="0" role="button" aria-label="Play Rock Paper Scissors">
+            <div class="game-card-banner" style="background:linear-gradient(135deg,#180d2b 0%,#f59e0b 50%,#ef4444 100%);">
+              <span class="game-tag">2P • Own Phones</span>
+              <div class="banner-visual" aria-hidden="true">✊✋✌️</div>
+            </div>
+            <div class="game-card-body">
+              <div class="game-card-top">
+                <h2>Rock Paper Scissors</h2>
+                <span class="tier-pill">First to 3</span>
+              </div>
+              <p>Pick secretly on your own phone—both moves reveal simultaneously! First to 3 wins.</p>
+              <div class="game-card-actions">
+                <span class="play-cta">Play Now →</span>
+                <span class="gtn-bonus-badge">Quick Duel</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="game-card featured" id="launch-ttt" tabindex="0" role="button" aria-label="Play Tic Tac Toe">
+            <div class="game-card-banner" style="background:linear-gradient(135deg,#180d2b 0%,#3b82f6 55%,#ec4899 100%);">
+              <span class="game-tag">2P • Same Phone</span>
+              <div class="banner-visual" aria-hidden="true">❌⭕</div>
+            </div>
+            <div class="game-card-body">
+              <div class="game-card-top">
+                <h2>Tic Tac Toe</h2>
+                <span class="tier-pill">X vs O</span>
+              </div>
+              <p>Play instantly on 1 phone (no room needed)! Take turns placing X and O to claim 3 in a row.</p>
+              <div class="game-card-actions">
+                <span class="play-cta">Play Now →</span>
+                <span class="gtp-cats-badge">1 Phone</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="game-card featured" id="launch-dab" tabindex="0" role="button" aria-label="Play Dots and Boxes">
+            <div class="game-card-banner" style="background:linear-gradient(135deg,#180d2b 0%,#06b6d4 50%,#a855f7 100%);">
+              <span class="game-tag">2P • Same Phone</span>
+              <div class="banner-visual" aria-hidden="true">🟦</div>
+            </div>
+            <div class="game-card-body">
+              <div class="game-card-top">
+                <h2>Dots &amp; Boxes</h2>
+                <span class="tier-pill">3×3 Grid</span>
+              </div>
+              <p>Pass &amp; play on 1 phone! Draw lines between dots and complete more boxes to win.</p>
+              <div class="game-card-actions">
+                <span class="play-cta">Play Now →</span>
+                <span class="tf-streak-badge">1 Phone</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="game-card featured" id="launch-tap" tabindex="0" role="button" aria-label="Play Tap Race">
+            <div class="game-card-banner" style="background:linear-gradient(135deg,#180d2b 0%,#ef4444 50%,#facc15 100%);">
+              <span class="game-tag">2P • Same Phone</span>
+              <div class="banner-visual" aria-hidden="true">⚡</div>
+            </div>
+            <div class="game-card-body">
+              <div class="game-card-top">
+                <h2>Tap Race</h2>
+                <span class="tier-pill">50 Taps</span>
+              </div>
+              <p>Split-screen tap battle on 1 phone! First player to reach 50 taps wins the race!</p>
+              <div class="game-card-actions">
+                <span class="play-cta">Play Now →</span>
+                <span class="dnb-trap-badge">1 Phone</span>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- Multiplayer Panel -->
+        <div class="mode-panel" data-panel="multi">
+          <article class="game-card featured" id="launch-spy" tabindex="0" role="button"
+            aria-label="Play Guess the Spy">
+            <div class="game-card-banner spy-banner">
+              <img class="game-thumb" src="/images/thumbnails/guess-the-spy.jpg" alt="" loading="lazy" decoding="async" />
+              <span class="game-tag">3–10P • Party</span>
+            </div>
+            <div class="game-card-body">
+              <div class="game-card-top">
+                <h2>Guess the Spy</h2>
+                <span class="tier-pill">3–10 Players</span>
+              </div>
+              <p>Everyone gets the secret word except one Spy. Ask questions, spot the liar, and vote them out!</p>
+              <div class="game-card-actions">
+                <span class="play-cta">Play Now →</span>
+                <span class="spy-party-badge">4 Categories</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="game-card featured" id="launch-td" tabindex="0" role="button"
+            aria-label="Play Truth and Dare">
+            <div class="game-card-banner td-banner">
+              <img class="game-thumb" src="/images/thumbnails/truth-and-dare.jpg" alt="" loading="lazy" decoding="async" />
+              <span class="game-tag">3–10P • Party</span>
+            </div>
+            <div class="game-card-body">
+              <div class="game-card-top">
+                <h2>Truth &amp; Dare</h2>
+                <span class="tier-pill">3–10 Players</span>
+              </div>
+              <p>Spin a random player, pick Truth or Dare, or submit your own custom questions and challenges!</p>
+              <div class="game-card-actions">
+                <span class="play-cta">Play Now →</span>
+                <span class="td-custom-badge">Custom Prompts</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="game-card featured" id="launch-mp-nhie" tabindex="0" role="button"
+            aria-label="Play Never Have I Ever Multiplayer">
+            <div class="game-card-banner nhie-banner">
+              <img class="game-thumb" src="/images/thumbnails/never-have-i-ever.jpg" alt="" loading="lazy" decoding="async" />
+              <span class="game-tag">3–10P • Social</span>
+            </div>
+            <div class="game-card-body">
+              <div class="game-card-top">
+                <h2>Never Have I Ever</h2>
+                <span class="tier-pill">3–10 Players</span>
+              </div>
+              <p>Group reveal across 10–20 rounds! Use inbuilt statements or write your own for the whole table.</p>
+              <div class="game-card-actions">
+                <span class="play-cta">Play Now →</span>
+                <span class="gtp-cats-badge">6 Categories</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="game-card featured" id="launch-wa" tabindex="0" role="button" aria-label="Play Word Association">
+            <div class="game-card-banner" style="background:linear-gradient(135deg,#180d2b 0%,#8b5cf6 50%,#06b6d4 100%);">
+              <span class="game-tag">3–10P • Word</span>
+              <div class="banner-visual" aria-hidden="true">💬</div>
+            </div>
+            <div class="game-card-body">
+              <div class="game-card-top">
+                <h2>Word Association</h2>
+                <span class="tier-pill">3–10 Players</span>
+              </div>
+              <p>Everyone quickly types the first word that comes to mind! Reveal together and spot matches.</p>
+              <div class="game-card-actions">
+                <span class="play-cta">Play Now →</span>
+                <span class="spy-party-badge">5 Rounds</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="game-card featured" id="launch-dag" tabindex="0" role="button" aria-label="Play Draw and Guess">
+            <div class="game-card-banner" style="background:linear-gradient(135deg,#180d2b 0%,#f97316 50%,#ec4899 100%);">
+              <span class="game-tag">3–10P • Sketch</span>
+              <div class="banner-visual" aria-hidden="true">🎨</div>
+            </div>
+            <div class="game-card-body">
+              <div class="game-card-top">
+                <h2>Draw &amp; Guess</h2>
+                <span class="tier-pill">3–10 Players</span>
+              </div>
+              <p>One player draws the secret word live on their phone while everyone else races to guess!</p>
+              <div class="game-card-actions">
+                <span class="play-cta">Play Now →</span>
+                <span class="td-custom-badge">Live Canvas</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </main>
+    </section>
+
+    <!-- REACTION TIME GAME VIEW -->
+    <section id="reaction-view" class="view" aria-hidden="true">
+      <div class="game-topbar">
+        <button id="back-to-hub-btn" class="topbar-btn" type="button">← Hub</button>
+        <div class="round-mode-switch" role="group" aria-label="Round count">
+          <button class="round-opt active" data-rounds="5" type="button">5 Rounds</button>
+          <button class="round-opt" data-rounds="1" type="button">1 Tap</button>
+        </div>
+        <button id="open-leaderboard-btn" class="topbar-btn" type="button">🏆 Board</button>
+      </div>
+
+      <!-- Interactive Arena -->
+      <div id="rt-arena" class="rt-arena state-intro" role="region" aria-live="polite">
+        <div class="rt-top-meta">
+          <span id="rt-round-badge" class="rt-round-badge hidden">1/5</span>
+          <span id="rt-best-badge" class="rt-best-badge">Best: --</span>
+        </div>
+
+        <div id="rt-content" class="rt-content">
+          <!-- Dynamically populated by reaction-time.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- WOULD YOU RATHER VIEW -->
+    <section id="wyr-view" class="view" aria-hidden="true">
+      <div class="wyr-topbar">
+        <button id="wyr-back-btn" class="topbar-btn wyr-back-btn" type="button">← Hub</button>
+        <div class="wyr-brand-pill">CAFEPLAY · CHOICES</div>
+        <div id="wyr-counter-pill" class="wyr-counter-pill">01 / 10</div>
+      </div>
+
+      <div id="wyr-stage" class="wyr-stage">
+        <!-- Dynamically populated by would-you-rather.js -->
+      </div>
+    </section>
+
+    <!-- MEMORY MASTER VIEW -->
+    <section id="memory-view" class="view" aria-hidden="true">
+      <div class="mem-topbar">
+        <button id="memory-back-btn" class="topbar-btn" type="button">← Hub</button>
+        <div class="mem-brand-pill">MEMORY MASTER</div>
+        <div class="mem-pills-right">
+          <span id="memory-round-pill" class="mem-round-pill">ROUND 01</span>
+          <span id="memory-score-pill" class="mem-score-pill">Score: 0</span>
+        </div>
+      </div>
+
+      <div id="memory-stage" class="mem-stage">
+        <!-- Dynamically populated by memory-master.js -->
+      </div>
+    </section>
+
+    <!-- GUESS THE SOUND VIEW -->
+    <section id="sound-view" class="view" aria-hidden="true">
+      <div class="snd-topbar">
+        <button id="sound-back-btn" class="topbar-btn" type="button">← Hub</button>
+        <div class="snd-brand-block">
+          <div class="mem-brand-pill">GUESS THE SOUND</div>
+          <div class="snd-pills-row">
+            <span id="sound-q-pill" class="mem-round-pill">QUESTION 01</span>
+            <span id="sound-score-pill" class="mem-score-pill">Score: 0</span>
+          </div>
+        </div>
+        <div class="snd-audio-controls">
+          <button id="sound-mute-btn" class="topbar-btn snd-mute-btn" type="button">Sound</button>
+          <input id="sound-volume-slider" class="snd-volume-slider" type="range" min="0" max="100" value="80"
+            aria-label="Volume" />
+        </div>
+      </div>
+
+      <div id="sound-stage" class="snd-stage">
+        <!-- Dynamically populated by guess-the-sound.js -->
+      </div>
+    </section>
+
+    <!-- FACT OR FICTION (TRUE OR FALSE) VIEW -->
+    <section id="tf-view" class="view" aria-hidden="true">
+      <div class="tf-topbar">
+        <button id="tf-back-btn" class="topbar-btn wyr-back-btn" type="button">← Hub</button>
+        <div class="wyr-brand-pill">FACT OR FICTION?</div>
+        <div class="tf-hud-row">
+          <span id="tf-q-pill" class="tf-hud-pill">QUESTION 01</span>
+          <span id="tf-score-pill" class="tf-hud-pill">SCORE 0</span>
+          <span id="tf-streak-pill" class="tf-hud-pill">STREAK 0</span>
+        </div>
+      </div>
+
+      <div id="tf-stage" class="tf-stage">
+        <!-- Dynamically populated by true-or-false.js -->
+      </div>
+    </section>
+
+    <!-- DON'T PRESS THE BUTTON VIEW -->
+    <section id="dnb-view" class="view" aria-hidden="true">
+      <div class="dnb-hazard-frame">
+        <div class="dnb-topbar">
+          <button id="dnb-back-btn" class="topbar-btn" type="button">← Hub</button>
+          <div class="mem-brand-pill">DON'T PRESS THE BUTTON</div>
+          <div class="mem-pills-right">
+            <span id="dnb-round-pill" class="mem-round-pill">ROUND 01</span>
+            <span id="dnb-score-pill" class="mem-score-pill">SCORE 0</span>
+          </div>
+        </div>
+
+        <div id="dnb-stage" class="dnb-stage">
+          <!-- Dynamically populated by dont-press-button.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- GUESS THE PERSON (2P) VIEW -->
+    <section id="gtp-view" class="view" aria-hidden="true">
+      <div class="gtp-topbar">
+        <button id="gtp-back-btn" class="topbar-btn wyr-back-btn" type="button">← Hub</button>
+        <div class="wyr-brand-pill">GUESS THE PERSON</div>
+        <div class="gtp-hud-pills">
+          <span id="gtp-turn-pill" class="odd-stat-pill">2-PLAYER SETUP</span>
+          <span id="gtp-score-pill" class="odd-stat-pill">Pass &amp; Play</span>
+        </div>
+      </div>
+
+      <div id="gtp-stage" class="gtp-stage">
+        <!-- Dynamically populated by guess-the-person.js -->
+      </div>
+    </section>
+
+    <!-- GUESS THE NUMBER (2P) VIEW -->
+    <section id="gtn-view" class="view" aria-hidden="true">
+      <div class="gtp-topbar">
+        <button id="gtn-back-btn" class="topbar-btn wyr-back-btn" type="button">← Hub</button>
+        <div class="wyr-brand-pill">GUESS THE NUMBER</div>
+        <div class="gtp-hud-pills">
+          <span id="gtn-turn-pill" class="odd-stat-pill">2-PLAYER SETUP</span>
+          <span id="gtn-score-pill" class="odd-stat-pill">Mind-Reading</span>
+        </div>
+      </div>
+
+      <div id="gtn-stage" class="gtp-stage">
+        <!-- Dynamically populated by guess-the-number.js -->
+      </div>
+    </section>
+
+    <!-- NEVER HAVE I EVER (2P) VIEW -->
+    <section id="nhie-view" class="view" aria-hidden="true">
+      <div class="gtp-topbar">
+        <button id="nhie-back-btn" class="topbar-btn wyr-back-btn" type="button">← Hub</button>
+        <div class="wyr-brand-pill">NEVER HAVE I EVER</div>
+        <div class="gtp-hud-pills">
+          <span id="nhie-round-pill" class="odd-stat-pill">2-PLAYER ROOM</span>
+          <span id="nhie-stats-pill" class="odd-stat-pill">Friendship &amp; Fun</span>
+        </div>
+      </div>
+
+      <div id="nhie-stage" class="gtp-stage">
+        <!-- Dynamically populated by never-have-i-ever.js -->
+      </div>
+    </section>
+
+    <!-- GUESS THE SPY (MULTIPLAYER) VIEW -->
+    <section id="spy-view" class="view" aria-hidden="true">
+      <div class="gtp-topbar">
+        <button id="spy-back-btn" class="topbar-btn wyr-back-btn" type="button">← Hub</button>
+        <div class="wyr-brand-pill">GUESS THE SPY</div>
+        <div class="gtp-hud-pills">
+          <span id="spy-room-pill" class="odd-stat-pill">3-10 PLAYERS</span>
+          <span id="spy-count-pill" class="odd-stat-pill">Party Mode</span>
+        </div>
+      </div>
+
+      <div id="spy-stage" class="gtp-stage">
+        <!-- Dynamically populated by guess-the-spy.js -->
+      </div>
+    </section>
+
+    <!-- TRUTH AND DARE (MULTIPLAYER) VIEW -->
+    <section id="td-view" class="view" aria-hidden="true">
+      <div class="gtp-topbar">
+        <button id="td-back-btn" class="topbar-btn wyr-back-btn" type="button">← Hub</button>
+        <div class="wyr-brand-pill">TRUTH &amp; DARE</div>
+        <div class="gtp-hud-pills">
+          <span id="td-round-pill" class="odd-stat-pill">3-10 PLAYERS</span>
+          <span id="td-count-pill" class="odd-stat-pill">Party Mode</span>
+        </div>
+      </div>
+
+      <div id="td-stage" class="gtp-stage">
+        <!-- Dynamically populated by truth-and-dare.js -->
+      </div>
+    </section>
+
+    <!-- NEVER HAVE I EVER (3-10P MULTIPLAYER) VIEW -->
+    <section id="mp-nhie-view" class="view" aria-hidden="true">
+      <div class="gtp-topbar">
+        <button id="mp-nhie-back-btn" class="topbar-btn wyr-back-btn" type="button">← Hub</button>
+        <div class="wyr-brand-pill">NEVER HAVE I EVER</div>
+        <div class="gtp-hud-pills">
+          <span id="mp-nhie-room-pill" class="odd-stat-pill">3-10 PLAYERS</span>
+          <span id="mp-nhie-count-pill" class="odd-stat-pill">Social Game</span>
+        </div>
+      </div>
+
+      <div id="mp-nhie-stage" class="gtp-stage">
+        <!-- Dynamically populated by mp-nhie.js -->
+      </div>
+    </section>
+
+    <!-- TYPING SPEED VIEW -->
+    <section id="typing-view" class="view" aria-hidden="true">
+      <div class="gtp-topbar">
+        <button id="typing-back-btn" class="topbar-btn wyr-back-btn" type="button">← Hub</button>
+        <div class="wyr-brand-pill">TYPING SPEED</div>
+        <div class="gtp-hud-pills">
+          <span id="typing-wpm-pill" class="odd-stat-pill">0 WPM</span>
+          <span id="typing-best-pill" class="odd-stat-pill">Best: 0 WPM</span>
+        </div>
+      </div>
+      <div id="typing-stage" class="gtp-stage"></div>
+    </section>
+
+    <!-- CONNECT THE DOTS VIEW -->
+    <section id="dots-view" class="view" aria-hidden="true">
+      <div class="gtp-topbar">
+        <button id="dots-back-btn" class="topbar-btn wyr-back-btn" type="button">← Hub</button>
+        <div class="wyr-brand-pill">CONNECT THE DOTS</div>
+        <div class="gtp-hud-pills">
+          <span id="dots-level-pill" class="odd-stat-pill">Level 1/5</span>
+          <span id="dots-progress-pill" class="odd-stat-pill">0/3</span>
+        </div>
+      </div>
+      <div id="dots-stage" class="gtp-stage"></div>
+    </section>
+
+    <!-- MAZE ESCAPE VIEW -->
+    <section id="maze-view" class="view" aria-hidden="true">
+      <div class="gtp-topbar">
+        <button id="maze-back-btn" class="topbar-btn wyr-back-btn" type="button">← Hub</button>
+        <div class="wyr-brand-pill">MAZE ESCAPE</div>
+        <div class="gtp-hud-pills">
+          <span id="maze-time-pill" class="odd-stat-pill">0.0s</span>
+          <span id="maze-best-pill" class="odd-stat-pill">Best: --</span>
+        </div>
+      </div>
+      <div id="maze-stage" class="gtp-stage"></div>
+    </section>
+
+    <!-- ONE LINE PUZZLE VIEW -->
+    <section id="oneline-view" class="view" aria-hidden="true">
+      <div class="gtp-topbar">
+        <button id="oneline-back-btn" class="topbar-btn wyr-back-btn" type="button">← Hub</button>
+        <div class="wyr-brand-pill">ONE LINE PUZZLE</div>
+        <div class="gtp-hud-pills">
+          <span id="oneline-level-pill" class="odd-stat-pill">Level 1/5</span>
+          <span id="oneline-edges-pill" class="odd-stat-pill">0/8 Lines</span>
+        </div>
+      </div>
+      <div id="oneline-stage" class="gtp-stage"></div>
+    </section>
+
+    <!-- ROCK PAPER SCISSORS (2P) VIEW -->
+    <section id="rps-view" class="view" aria-hidden="true">
+      <div class="gtp-topbar">
+        <button id="rps-back-btn" class="topbar-btn wyr-back-btn" type="button">← Hub</button>
+        <div class="wyr-brand-pill">ROCK PAPER SCISSORS</div>
+        <div class="gtp-hud-pills">
+          <span id="rps-round-pill" class="odd-stat-pill">2-PLAYER ROOM</span>
+          <span id="rps-score-pill" class="odd-stat-pill">First to 3</span>
+        </div>
+      </div>
+      <div id="rps-stage" class="gtp-stage"></div>
+    </section>
+
+    <!-- TIC TAC TOE (2P) VIEW -->
+    <section id="ttt-view" class="view" aria-hidden="true">
+      <div class="gtp-topbar">
+        <button id="ttt-back-btn" class="topbar-btn wyr-back-btn" type="button">← Hub</button>
+        <div class="wyr-brand-pill">TIC TAC TOE</div>
+        <div class="gtp-hud-pills">
+          <span id="ttt-turn-pill" class="odd-stat-pill">2-PLAYER ROOM</span>
+          <span id="ttt-score-pill" class="odd-stat-pill">X vs O</span>
+        </div>
+      </div>
+      <div id="ttt-stage" class="gtp-stage"></div>
+    </section>
+
+    <!-- DOTS AND BOXES (2P) VIEW -->
+    <section id="dab-view" class="view" aria-hidden="true">
+      <div class="gtp-topbar">
+        <button id="dab-back-btn" class="topbar-btn wyr-back-btn" type="button">← Hub</button>
+        <div class="wyr-brand-pill">DOTS &amp; BOXES</div>
+        <div class="gtp-hud-pills">
+          <span id="dab-turn-pill" class="odd-stat-pill">2-PLAYER ROOM</span>
+          <span id="dab-score-pill" class="odd-stat-pill">3×3 Boxes</span>
+        </div>
+      </div>
+      <div id="dab-stage" class="gtp-stage"></div>
+    </section>
+
+    <!-- TAP RACE (2P) VIEW -->
+    <section id="tap-view" class="view" aria-hidden="true">
+      <div class="gtp-topbar">
+        <button id="tap-back-btn" class="topbar-btn wyr-back-btn" type="button">← Hub</button>
+        <div class="wyr-brand-pill">TAP RACE</div>
+        <div class="gtp-hud-pills">
+          <span id="tap-score-pill" class="odd-stat-pill">First to 50</span>
+        </div>
+      </div>
+      <div id="tap-stage" class="gtp-stage"></div>
+    </section>
+
+    <!-- WORD ASSOCIATION (MP) VIEW -->
+    <section id="wa-view" class="view" aria-hidden="true">
+      <div class="gtp-topbar">
+        <button id="wa-back-btn" class="topbar-btn wyr-back-btn" type="button">← Hub</button>
+        <div class="wyr-brand-pill">WORD ASSOCIATION</div>
+        <div class="gtp-hud-pills">
+          <span id="wa-room-pill" class="odd-stat-pill">3-10 PLAYERS</span>
+          <span id="wa-round-pill" class="odd-stat-pill">Word Party</span>
+        </div>
+      </div>
+      <div id="wa-stage" class="gtp-stage"></div>
+    </section>
+
+    <!-- DRAW AND GUESS (MP) VIEW -->
+    <section id="dag-view" class="view" aria-hidden="true">
+      <div class="gtp-topbar">
+        <button id="dag-back-btn" class="topbar-btn wyr-back-btn" type="button">← Hub</button>
+        <div class="wyr-brand-pill">DRAW &amp; GUESS</div>
+        <div class="gtp-hud-pills">
+          <span id="dag-room-pill" class="odd-stat-pill">3-10 PLAYERS</span>
+          <span id="dag-round-pill" class="odd-stat-pill">Sketch Party</span>
+        </div>
+      </div>
+      <div id="dag-stage" class="gtp-stage"></div>
+    </section>
+
+    <!-- LEADERBOARD MODAL -->
+    <div id="leaderboard-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="lb-title">
+      <div class="modal-backdrop" id="lb-backdrop"></div>
+      <div class="modal-card">
+        <header class="modal-header">
+          <div>
+            <h2 id="lb-title">🏆 Cafe Leaderboard</h2>
+            <p class="modal-sub">Reaction Time — Fastest in the Cafe</p>
+          </div>
+          <button id="close-lb-btn" class="icon-close" type="button" aria-label="Close leaderboard">✕</button>
+        </header>
+
+        <div class="lb-personal-bar">
+          <span>Your Best: <strong id="lb-personal-best">--</strong></span>
+          <div class="lb-filters">
+            <button class="lb-filter active" data-filter="all" type="button">All</button>
+            <button class="lb-filter" data-filter="5-round" type="button">5 Rounds</button>
+            <button class="lb-filter" data-filter="1-round" type="button">1 Tap</button>
+          </div>
+        </div>
+
+        <div id="lb-list" class="lb-list">
+          <p class="lb-loading">Loading scores...</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- PLAYER NAME MODAL -->
+    <div id="name-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="name-title">
+      <div class="modal-backdrop" id="name-backdrop"></div>
+      <div class="modal-card modal-card-sm">
+        <header class="modal-header">
+          <h2 id="name-title">Who's Playing?</h2>
+          <button id="close-name-btn" class="icon-close" type="button" aria-label="Close">✕</button>
+        </header>
+        <p class="modal-sub">Enter your name or table number for the Cafe Leaderboard.</p>
+        <form id="name-form" class="name-form">
+          <input id="name-input" type="text" maxlength="24" placeholder="e.g. Table 4 - Maya" autocomplete="off"
+            required />
+          <button type="submit" class="btn-primary-arcade">Save Name</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- GEOFENCE GATE MODAL -->
+    <div id="geofence-gate" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="geo-title">
+      <div class="modal-backdrop"></div>
+      <div class="modal-card modal-card-sm" style="text-align:center;">
+        <div style="font-size:2.4rem;margin-bottom:8px;">📍</div>
+        <h2 id="geo-title" style="margin:0 0 8px;">Cafe Check-In</h2>
+        <p id="geo-status" class="modal-sub" style="margin-bottom:18px;">
+          Verifying that you're at the cafe to start your 2-hour play session...
+        </p>
+        <button id="geo-retry-btn" class="btn-primary-arcade" type="button" style="width:100%;">
+          Verify My Location
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="/js/app.js"></script>
+</body>
+
+</html>

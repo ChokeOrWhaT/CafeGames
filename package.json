@@ -1,0 +1,22 @@
+{
+  "name": "cafegames",
+  "version": "1.0.0",
+  "description": "CafeGames - Mini-games for cafe customers waiting for their food",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "build": "node -e \"require('./lib/store'); require('./lib/handler'); require('./api/handler'); console.log('Build check passed');\""
+  },
+  "keywords": [
+    "games",
+    "cafe",
+    "reaction-time",
+    "leaderboard"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "@neon/config": "^1.14.13",
+    "@neon/env": "^2.1.16",
+    "@neondatabase/serverless": "^1.2.2"
+  }
+}

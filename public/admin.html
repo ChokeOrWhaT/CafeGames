@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CafeGames Admin — Multi-Cafe Manager</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=JetBrains+Mono:wght@600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+    rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #07040f;
+      --card: rgba(22, 14, 42, 0.92);
+      --border: rgba(168, 85, 247, 0.28);
+      --accent: #a855f7;
+      --accent-2: #d946ef;
+      --gold: #fbbf24;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --danger: #ef4444;
+      --ok: #10b981;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      background: radial-gradient(circle at 20% 10%, #1b0f38 0%, #07040f 60%);
+      color: var(--text);
+      padding: 28px 20px 60px;
+    }
+
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 28px;
+    }
+
+    .topbar h1 {
+      margin: 0;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.9rem;
+      background: linear-gradient(135deg, #fff, #e9d5ff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .topbar p {
+      margin: 4px 0 0;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 16px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: rgba(34, 21, 64, 0.85);
+      color: var(--text);
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 0.15s, border-color 0.15s, background 0.15s;
+    }
+
+    .btn:hover { transform: translateY(-1px); border-color: var(--accent); }
+    .btn-primary {
+      background: linear-gradient(135deg, #7c3aed, #d946ef);
+      border-color: rgba(240, 171, 252, 0.5);
+    }
+    .btn-danger {
+      background: rgba(127, 29, 29, 0.55);
+      border-color: rgba(239, 68, 68, 0.45);
+      color: #fecaca;
+    }
+    .btn-sm { padding: 7px 12px; font-size: 0.8rem; border-radius: 9px; }
+
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 24px;
+      margin-bottom: 24px;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5);
+    }
+
+    .panel h2 {
+      margin: 0 0 16px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.3rem;
+    }
+
+    .hidden { display: none !important; }
+
+    .auth-box {
+      max-width: 420px;
+      margin: 80px auto;
+      text-align: center;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+    }
+
+    label {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #cbd5e1;
+    }
+
+    input[type="text"],
+    input[type="password"],
+    input[type="url"] {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(168, 85, 247, 0.3);
+      background: rgba(10, 6, 20, 0.85);
+      color: var(--text);
+      font-size: 0.92rem;
+      font-family: inherit;
+    }
+
+    input[type="color"] {
+      width: 100%;
+      height: 41px;
+      border-radius: 10px;
+      border: 1px solid rgba(168, 85, 247, 0.3);
+      background: rgba(10, 6, 20, 0.85);
+      padding: 3px;
+      cursor: pointer;
+    }
+
+    .form-actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 16px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .status-msg {
+      font-size: 0.85rem;
+      color: var(--ok);
+      font-weight: 600;
+    }
+    .status-msg.err { color: #fca5a5; }
+
+    .cafe-list {
+      display: grid;
+      gap: 14px;
+    }
+
+    .cafe-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      padding: 16px 18px;
+      border-radius: 14px;
+      background: rgba(12, 8, 24, 0.78);
+      border: 1px solid rgba(168, 85, 247, 0.22);
+    }
+
+    .cafe-meta {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 240px;
+      flex: 1;
+    }
+
+    .cafe-swatch {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      border: 2px solid rgba(255, 255, 255, 0.25);
+      flex-shrink: 0;
+    }
+
+    .cafe-name {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.15rem;
+      margin: 0;
+    }
+
+    .cafe-sub {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin: 2px 0 0;
+    }
+
+    .cafe-stats {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 6px;
+    }
+
+    .pill {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(168, 85, 247, 0.14);
+      border: 1px solid rgba(168, 85, 247, 0.3);
+      color: #e9d5ff;
+    }
+
+    .cafe-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* QR Modal */
+    .modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(4, 2, 10, 0.82);
+      backdrop-filter: blur(8px);
+      display: grid;
+      place-items: center;
+      padding: 20px;
+      z-index: 50;
+    }
+
+    .qr-dialog {
+      background: #140c26;
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 24px;
+      max-width: 420px;
+      width: 100%;
+      text-align: center;
+    }
+
+    .qr-tent {
+      background: #ffffff;
+      color: #111827;
+      border-radius: 18px;
+      padding: 24px 20px;
+      margin: 16px 0;
+      border: 4px solid #7c3aed;
+    }
+
+    .qr-tent h3 {
+      margin: 0 0 4px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.5rem;
+      color: #1e1b4b;
+    }
+
+    .qr-tent p {
+      margin: 0 0 14px;
+      font-size: 0.88rem;
+      color: #4b5563;
+    }
+
+    .qr-box {
+      display: inline-flex;
+      padding: 10px;
+      background: #fff;
+      border-radius: 12px;
+    }
+
+    .qr-box svg {
+      width: 200px;
+      height: 200px;
+      display: block;
+    }
+
+    .qr-url {
+      margin-top: 12px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      color: #6b7280;
+      word-break: break-all;
+    }
+
+    .qr-table-badge {
+      display: inline-block;
+      margin-top: 8px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: #ede9fe;
+      color: #5b21b6;
+      font-weight: 800;
+      font-size: 0.82rem;
+    }
+
+    @media print {
+      body { background: #fff; padding: 0; }
+      .no-print { display: none !important; }
+      .modal { position: static; background: none; padding: 0; backdrop-filter: none; }
+      .qr-dialog { border: none; background: none; padding: 0; max-width: 100%; }
+      .qr-tent { margin: 0 auto; max-width: 360px; box-shadow: none; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <header class="topbar no-print">
+      <div>
+        <h1>CafeGames Multi-Cafe Admin</h1>
+        <p>Manage partner cafes, custom branding, leaderboards, and printable table QR codes.</p>
+      </div>
+      <div style="display:flex;gap:10px;">
+        <a href="/" class="btn">← Open Default Hub</a>
+        <button id="logout-btn" class="btn hidden" type="button">Lock Admin</button>
+      </div>
+    </header>
+
+    <!-- AUTH GATE -->
+    <section id="auth-section" class="panel auth-box no-print">
+      <h2>Admin Access</h2>
+      <p style="color:var(--muted);font-size:0.88rem;margin-bottom:16px;">
+        Enter your <code>ADMIN_KEY</code> (default: <code>cafeadmin123</code>).
+      </p>
+      <form id="auth-form" style="display:flex;flex-direction:column;gap:12px;">
+        <input id="admin-key-input" type="password" placeholder="Admin key..." required />
+        <button class="btn btn-primary" type="submit" style="justify-content:center;">Unlock Dashboard</button>
+      </form>
+      <p id="auth-error" class="status-msg err" style="margin-top:12px;"></p>
+    </section>
+
+    <!-- MAIN DASHBOARD -->
+    <main id="dashboard-section" class="hidden">
+      <section class="panel no-print">
+        <h2 id="form-title">Add / Update Cafe</h2>
+        <form id="cafe-form">
+          <div class="form-grid">
+            <label>
+              Cafe Name *
+              <input id="cafe-name" type="text" placeholder="e.g. Brew Haven" maxlength="48" required />
+            </label>
+            <label>
+              URL Slug (e.g. /c/brew-haven)
+              <input id="cafe-slug" type="text" placeholder="auto-from-name" maxlength="40" />
+            </label>
+            <label>
+              Tagline
+              <input id="cafe-tagline" type="text" placeholder="Play while your coffee brews!" maxlength="80" />
+            </label>
+            <label>
+              Accent Color
+              <input id="cafe-color" type="color" value="#a855f7" />
+            </label>
+            <label>
+              Logo Image URL (optional)
+              <input id="cafe-logo" type="url" placeholder="https://..." maxlength="300" />
+            </label>
+            <label>
+              GPS Latitude (optional lock)
+              <input id="cafe-lat" type="text" inputmode="decimal" placeholder="e.g. 19.0760" />
+            </label>
+            <label>
+              GPS Longitude (optional lock)
+              <input id="cafe-lng" type="text" inputmode="decimal" placeholder="e.g. 72.8777" />
+            </label>
+            <label>
+              Geofence Radius (meters)
+              <input id="cafe-radius" type="text" inputmode="numeric" value="150" placeholder="150" />
+            </label>
+          </div>
+          <div class="form-actions">
+            <button class="btn btn-primary" type="submit">Save Cafe</button>
+            <button id="use-loc-btn" class="btn" type="button">📍 Use Current Location</button>
+            <button id="clear-loc-btn" class="btn" type="button">Clear GPS</button>
+            <button id="reset-form-btn" class="btn" type="button">Clear Form</button>
+            <span id="form-status" class="status-msg"></span>
+          </div>
+        </form>
+      </section>
+
+      <section class="panel no-print">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;gap:12px;flex-wrap:wrap;">
+          <h2 style="margin:0;">Registered Cafes</h2>
+          <button id="refresh-cafes-btn" class="btn btn-sm" type="button">↻ Refresh</button>
+        </div>
+        <div id="cafe-list" class="cafe-list"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- QR MODAL -->
+  <div id="qr-modal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="qr-dialog">
+      <div class="no-print" style="display:flex;justify-content:space-between;align-items:center;gap:10px;">
+        <strong>Table QR Card</strong>
+        <button id="close-qr-btn" class="btn btn-sm" type="button">✕ Close</button>
+      </div>
+      <div class="no-print" style="margin-top:12px;text-align:left;">
+        <label>
+          Optional Table Label (for printing)
+          <input id="qr-table-input" type="text" placeholder="e.g. Table 4 (leave blank for general)" maxlength="24" />
+        </label>
+      </div>
+      <div class="qr-tent" id="qr-tent">
+        <h3 id="qr-cafe-name">CafeGames</h3>
+        <p id="qr-cafe-tagline">Scan to play while you wait!</p>
+        <div id="qr-box" class="qr-box"></div>
+        <div id="qr-table-badge" class="qr-table-badge hidden"></div>
+        <div id="qr-url" class="qr-url"></div>
+      </div>
+      <div class="no-print" style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
+        <button id="print-qr-btn" class="btn btn-primary" type="button">🖨️ Print Table Card</button>
+        <button id="copy-qr-url-btn" class="btn" type="button">📋 Copy Link</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
+  <script type="module" src="/js/admin.js"></script>
+</body>
+
+</html>

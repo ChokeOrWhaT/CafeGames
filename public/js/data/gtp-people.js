@@ -1,0 +1,456 @@
+// 36 personalities across 6 categories, each with progressive hints & accepted aliases.
+
+export const GTP_CATEGORIES = [
+  'Bollywood Celebrities',
+  'Hollywood Celebrities',
+  'Cricket Players',
+  'Cartoon Characters',
+  'Influencers',
+  'Historical Personalities',
+];
+
+export const GTP_PEOPLE = [
+  // --- BOLLYWOOD CELEBRITIES ---
+  {
+    id: 'bol-1',
+    name: 'Shah Rukh Khan',
+    aliases: ['srk', 'shahrukh khan', 'shah rukh'],
+    category: 'Bollywood Celebrities',
+    hints: [
+      'I am an Indian actor known as the "King of Bollywood".',
+      'I am famous for spreading my arms wide in romantic scenes.',
+      'I starred in DDLJ, Kuch Kuch Hota Hai, and Pathaan.',
+      'I co-own the IPL team Kolkata Knight Riders.',
+    ],
+  },
+  {
+    id: 'bol-2',
+    name: 'Akshay Kumar',
+    aliases: ['akshay', 'khiladi'],
+    category: 'Bollywood Celebrities',
+    hints: [
+      'I am an Indian actor famous for comedy and action movies.',
+      'Fans call me "Khiladi" and I wake up at 4 AM every day.',
+      'I starred in Hera Pheri, Bhool Bhulaiyaa, and Housefull.',
+      'I am a black belt in Taekwondo.',
+    ],
+  },
+  {
+    id: 'bol-3',
+    name: 'Deepika Padukone',
+    aliases: ['deepika'],
+    category: 'Bollywood Celebrities',
+    hints: [
+      'I am one of the highest-paid Indian actresses.',
+      'I made my Bollywood debut in Om Shanti Om.',
+      'I played Mastani and Padmaavat.',
+      'My father was a famous badminton champion.',
+    ],
+  },
+  {
+    id: 'bol-4',
+    name: 'Salman Khan',
+    aliases: ['salman', 'bhai', 'sallu'],
+    category: 'Bollywood Celebrities',
+    hints: [
+      'I am a famous Bollywood actor and TV host of Bigg Boss.',
+      'I wear a signature turquoise-stone bracelet.',
+      'I starred in Bajrangi Bhaijaan, Sultan, and Dabangg.',
+      'My fans lovingly call me "Bhaijaan".',
+    ],
+  },
+  {
+    id: 'bol-5',
+    name: 'Alia Bhatt',
+    aliases: ['alia'],
+    category: 'Bollywood Celebrities',
+    hints: [
+      'I am a popular Indian actress who debuted in Student of the Year.',
+      'I starred in Gangubai Kathiawadi, Raazi, and Highway.',
+      'I am married to actor Ranbir Kapoor.',
+      'I also acted in the Hollywood film Heart of Stone.',
+    ],
+  },
+  {
+    id: 'bol-6',
+    name: 'Aamir Khan',
+    aliases: ['aamir', 'amir khan'],
+    category: 'Bollywood Celebrities',
+    hints: [
+      'I am known in Bollywood as "Mr. Perfectionist".',
+      'I starred in 3 Idiots, Dangal, and PK.',
+      'I usually release only one big movie every couple of years.',
+      'I hosted the TV show Satyamev Jayate.',
+    ],
+  },
+
+  // --- HOLLYWOOD CELEBRITIES ---
+  {
+    id: 'hol-1',
+    name: 'Robert Downey Jr',
+    aliases: ['rdj', 'robert downey', 'tony stark', 'iron man'],
+    category: 'Hollywood Celebrities',
+    hints: [
+      'I am a famous Hollywood actor.',
+      'I played Tony Stark / Iron Man in the Marvel Cinematic Universe.',
+      'I also played Sherlock Holmes in two hit movies.',
+      'I won an Oscar for Oppenheimer.',
+    ],
+  },
+  {
+    id: 'hol-2',
+    name: 'Leonardo DiCaprio',
+    aliases: ['leo', 'dicaprio', 'leonardo'],
+    category: 'Hollywood Celebrities',
+    hints: [
+      'I am an Oscar-winning Hollywood actor.',
+      'I starred in Titanic, Inception, and The Wolf of Wall Street.',
+      'I won my first Best Actor Oscar for The Revenant.',
+      'I am also well known for environmental activism.',
+    ],
+  },
+  {
+    id: 'hol-3',
+    name: 'Tom Cruise',
+    aliases: ['cruise'],
+    category: 'Hollywood Celebrities',
+    hints: [
+      'I am famous for doing my own dangerous stunts.',
+      'I star as Ethan Hunt in the Mission: Impossible series.',
+      'I played Maverick in Top Gun.',
+      'I am known for sprinting in almost every movie I make.',
+    ],
+  },
+  {
+    id: 'hol-4',
+    name: 'Taylor Swift',
+    aliases: ['taylor', 'swift'],
+    category: 'Hollywood Celebrities',
+    hints: [
+      'I am a global pop and country music superstar.',
+      'My massive stadium tour is called The Eras Tour.',
+      'I wrote hits like Shake It Off, Love Story, and Anti-Hero.',
+      'My fans are known as Swifties.',
+    ],
+  },
+  {
+    id: 'hol-5',
+    name: 'Dwayne Johnson',
+    aliases: ['the rock', 'rock', 'dwayne'],
+    category: 'Hollywood Celebrities',
+    hints: [
+      'I started my career as a WWE pro wrestler.',
+      'My nickname is "The Rock".',
+      'I voiced Maui in Disney’s Moana and starred in Jumanji.',
+      'I am famous for my raised eyebrow look.',
+    ],
+  },
+  {
+    id: 'hol-6',
+    name: 'Zendaya',
+    aliases: ['zendaya'],
+    category: 'Hollywood Celebrities',
+    hints: [
+      'I am an Emmy-winning actress and singer.',
+      'I play MJ in the Tom Holland Spider-Man movies.',
+      'I star as Rue in Euphoria and Chani in Dune.',
+      'I am known by a single mononym name.',
+    ],
+  },
+
+  // --- CRICKET PLAYERS ---
+  {
+    id: 'crk-1',
+    name: 'Virat Kohli',
+    aliases: ['virat', 'kohli', 'king kohli'],
+    category: 'Cricket Players',
+    hints: [
+      'I am an Indian cricket superstar and former captain.',
+      'Fans call me "King" and "Chase Master".',
+      'I wear jersey number 18 for India and RCB.',
+      'I am married to actress Anushka Sharma.',
+    ],
+  },
+  {
+    id: 'crk-2',
+    name: 'MS Dhoni',
+    aliases: ['dhoni', 'msd', 'mahendra singh dhoni', 'captain cool'],
+    category: 'Cricket Players',
+    hints: [
+      'I am a legendary Indian wicketkeeper-batsman and captain.',
+      'I am famous as "Captain Cool" and wear jersey number 7.',
+      'I hit the winning six in the 2011 World Cup final.',
+      'I lead Chennai Super Kings (CSK) in the IPL.',
+    ],
+  },
+  {
+    id: 'crk-3',
+    name: 'Sachin Tendulkar',
+    aliases: ['sachin', 'tendulkar', 'master blaster'],
+    category: 'Cricket Players',
+    hints: [
+      'I am known as the "God of Cricket" and "Master Blaster".',
+      'I scored 100 international centuries.',
+      'I wore jersey number 10 for India.',
+      'I retired from international cricket in 2013.',
+    ],
+  },
+  {
+    id: 'crk-4',
+    name: 'Rohit Sharma',
+    aliases: ['rohit', 'hitman'],
+    category: 'Cricket Players',
+    hints: [
+      'I am an Indian cricketer nicknamed "The Hitman".',
+      'I hold the record for the highest individual ODI score (264).',
+      'I led Mumbai Indians to 5 IPL titles.',
+      'I captained India to the 2024 T20 World Cup title.',
+    ],
+  },
+  {
+    id: 'crk-5',
+    name: 'Jasprit Bumrah',
+    aliases: ['bumrah', 'jasprit'],
+    category: 'Cricket Players',
+    hints: [
+      'I am an Indian fast bowler with a unique slingy action.',
+      'I am famous for bowling deadly yorkers at the death.',
+      'I play for Mumbai Indians in the IPL.',
+      'I was Player of the Tournament in the 2024 T20 World Cup.',
+    ],
+  },
+  {
+    id: 'crk-6',
+    name: 'AB de Villiers',
+    aliases: ['abd', 'ab de villiers', 'mr 360'],
+    category: 'Cricket Players',
+    hints: [
+      'I am a former South African cricket captain.',
+      'I am nicknamed "Mr. 360" for hitting shots all around the ground.',
+      'I played alongside Virat Kohli for RCB for many years.',
+      'I hold the record for the fastest ODI century (31 balls).',
+    ],
+  },
+
+  // --- CARTOON CHARACTERS ---
+  {
+    id: 'car-1',
+    name: 'Doraemon',
+    aliases: ['doraemon'],
+    category: 'Cartoon Characters',
+    hints: [
+      'I am a blue robotic cat from the 22nd century.',
+      'I have a four-dimensional pocket full of futuristic gadgets.',
+      'My favorite snack is dorayaki.',
+      'I live with a boy named Nobita.',
+    ],
+  },
+  {
+    id: 'car-2',
+    name: 'Shinchan',
+    aliases: ['shin chan', 'shin-chan', 'shinnosuke'],
+    category: 'Cartoon Characters',
+    hints: [
+      'I am a mischievous 5-year-old kindergarten boy.',
+      'I usually wear a red shirt and yellow shorts.',
+      'I hate capsicum (bell peppers) and love Chocobi.',
+      'I have a white pet dog named Shiro.',
+    ],
+  },
+  {
+    id: 'car-3',
+    name: 'Pikachu',
+    aliases: ['pikachu'],
+    category: 'Cartoon Characters',
+    hints: [
+      'I am a small yellow electric mouse creature.',
+      'I have red cheeks that store electricity.',
+      'My best friend is Ash Ketchum.',
+      'My signature move is Thunderbolt.',
+    ],
+  },
+  {
+    id: 'car-4',
+    name: 'SpongeBob SquarePants',
+    aliases: ['spongebob', 'sponge bob'],
+    category: 'Cartoon Characters',
+    hints: [
+      'I am a cheerful yellow sea sponge.',
+      'I live in a pineapple under the sea in Bikini Bottom.',
+      'I work as a fry cook at the Krusty Krab.',
+      'My best friend is a pink starfish named Patrick.',
+    ],
+  },
+  {
+    id: 'car-5',
+    name: 'Mickey Mouse',
+    aliases: ['mickey'],
+    category: 'Cartoon Characters',
+    hints: [
+      'I am the world’s most famous cartoon mouse.',
+      'I wear red shorts, big yellow shoes, and white gloves.',
+      'I am the mascot of Walt Disney.',
+      'My pet dog is Pluto and my girlfriend is Minnie.',
+    ],
+  },
+  {
+    id: 'car-6',
+    name: 'Naruto Uzumaki',
+    aliases: ['naruto'],
+    category: 'Cartoon Characters',
+    hints: [
+      'I am an energetic ninja wearing an orange jumpsuit.',
+      'My dream is to become the Hokage of my village.',
+      'My signature technique is Shadow Clone Jutsu and Rasengan.',
+      'I love eating ramen at Ichiraku.',
+    ],
+  },
+
+  // --- INFLUENCERS ---
+  {
+    id: 'inf-1',
+    name: 'MrBeast',
+    aliases: ['mr beast', 'jimmy donaldson'],
+    category: 'Influencers',
+    hints: [
+      'I am the most-subscribed individual creator on YouTube.',
+      'I am famous for massive cash giveaways and extreme challenges.',
+      'I launched a chocolate brand called Feastables.',
+      'My real name is Jimmy Donaldson.',
+    ],
+  },
+  {
+    id: 'inf-2',
+    name: 'Khaby Lame',
+    aliases: ['khaby'],
+    category: 'Influencers',
+    hints: [
+      'I am one of the most-followed creators on TikTok.',
+      'I became famous without saying a single word in my videos.',
+      'I mock overly complicated life hacks with a simple hand gesture.',
+      'I am originally from Senegal and grew up in Italy.',
+    ],
+  },
+  {
+    id: 'inf-3',
+    name: 'PewDiePie',
+    aliases: ['pewdiepie', 'felix'],
+    category: 'Influencers',
+    hints: [
+      'I am a Swedish YouTuber famous for gaming and meme reviews.',
+      'I was the first individual creator to pass 100 million subscribers.',
+      'My fans are called the Bro Army.',
+      'My real name is Felix Kjellberg.',
+    ],
+  },
+  {
+    id: 'inf-4',
+    name: 'CarryMinati',
+    aliases: ['carry minati', 'ajey nagar'],
+    category: 'Influencers',
+    hints: [
+      'I am one of India’s biggest YouTubers known for roast videos.',
+      'I also release rap songs like Yalgaar.',
+      'My real name is Ajey Nagar.',
+      'I often start videos with "Toh kaise hain aap log?".',
+    ],
+  },
+  {
+    id: 'inf-5',
+    name: 'IShowSpeed',
+    aliases: ['speed', 'ishowspeed', 'darren'],
+    category: 'Influencers',
+    hints: [
+      'I am an energetic American streamer and YouTuber.',
+      'I am a huge fan of Cristiano Ronaldo and do backflips on stream.',
+      'My real name is Darren Watkins Jr.',
+      'I am known for barking at the camera and wild reactions.',
+    ],
+  },
+  {
+    id: 'inf-6',
+    name: 'Emma Chamberlain',
+    aliases: ['emma', 'chamberlain'],
+    category: 'Influencers',
+    hints: [
+      'I am a famous lifestyle YouTuber and fashion icon.',
+      'I am obsessed with iced coffee and founded Chamberlain Coffee.',
+      'I often interview celebrities at the Met Gala.',
+      'I host the podcast Anything Goes.',
+    ],
+  },
+
+  // --- HISTORICAL PERSONALITIES ---
+  {
+    id: 'his-1',
+    name: 'Albert Einstein',
+    aliases: ['einstein'],
+    category: 'Historical Personalities',
+    hints: [
+      'I was a German-born theoretical physicist.',
+      'I developed the theory of relativity and E = mc².',
+      'I am famous for my wild white hair and mustache.',
+      'I won the Nobel Prize in Physics in 1921.',
+    ],
+  },
+  {
+    id: 'his-2',
+    name: 'Mahatma Gandhi',
+    aliases: ['gandhi', 'bapu', 'mahatma'],
+    category: 'Historical Personalities',
+    hints: [
+      'I led India’s independence movement using non-violence.',
+      'I am known as the Father of the Nation in India.',
+      'I wore round spectacles and spun my own khadi cloth.',
+      'I led the famous Salt March (Dandi March) in 1930.',
+    ],
+  },
+  {
+    id: 'his-3',
+    name: 'Cleopatra',
+    aliases: ['cleopatra'],
+    category: 'Historical Personalities',
+    hints: [
+      'I was the last active ruler of the Ptolemaic Kingdom of Egypt.',
+      'I was famous for my intelligence and speaking many languages.',
+      'I formed alliances with Julius Caesar and Mark Antony.',
+      'I am one of the most famous queens in ancient history.',
+    ],
+  },
+  {
+    id: 'his-4',
+    name: 'Leonardo da Vinci',
+    aliases: ['da vinci', 'leonardo'],
+    category: 'Historical Personalities',
+    hints: [
+      'I was an Italian Renaissance polymath, painter, and inventor.',
+      'I painted the Mona Lisa and The Last Supper.',
+      'I sketched flying machines centuries before airplanes existed.',
+      'I wrote many of my notebooks in mirror-image handwriting.',
+    ],
+  },
+  {
+    id: 'his-5',
+    name: 'APJ Abdul Kalam',
+    aliases: ['kalam', 'abdul kalam', 'missile man'],
+    category: 'Historical Personalities',
+    hints: [
+      'I was an Indian aerospace scientist and the 11th President of India.',
+      'I was fondly called the "Missile Man of India".',
+      'I wrote the inspiring autobiography Wings of Fire.',
+      'Students loved me as the "People’s President".',
+    ],
+  },
+  {
+    id: 'his-6',
+    name: 'Nikola Tesla',
+    aliases: ['tesla'],
+    category: 'Historical Personalities',
+    hints: [
+      'I was a Serbian-American inventor and electrical engineer.',
+      'I pioneered alternating current (AC) electricity.',
+      'A famous electric car company is named after me.',
+      'I invented the Tesla Coil.',
+    ],
+  },
+];
